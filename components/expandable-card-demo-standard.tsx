@@ -25,6 +25,7 @@ export default function ExpandableCardDemo({ cards }: { cards: Card[] }) {
 
   // Filter out any card that has an "error" property
   const validCards = cards.filter(card => !card.error);
+  console.log(validCards)
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {

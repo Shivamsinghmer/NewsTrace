@@ -12,7 +12,7 @@ export const useQueryStore = create<OutletQuery>((set, get) => ({
   getQuery: () => get().query,
 }));
 
-interface Journalist {
+interface Journalist {  
   "Full Name"?: string;
   Designation?: string;
   "Primary Beat"?: string;

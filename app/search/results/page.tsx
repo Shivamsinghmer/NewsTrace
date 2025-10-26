@@ -8,22 +8,20 @@ import { unparse } from "papaparse";
 function ResultsPage() {
   const queryStore = useQueryStore();
   const journalistsData = useDataStore().getData() || [];
-  console.log("Journalists Data:", journalistsData);
 
   const cards = journalistsData.map(journalist => ({
     "Full Name": journalist["Full Name"] || "N/A",
     Designation: journalist.Designation || "N/A",
     "Primary Beat": journalist["Primary Beat"] || "N/A",
-    "Secondary Beat": journalist["Secondary Beat"] || "N/A",
-    "Twitter Handle": journalist["Twitter Handle"] || "N/A",
-    "Follower Count": journalist["Follower Count"] || "N/A",
-    "Geographic Coverage": journalist["Geographic Coverage"] || "N/A",
-    "Contact Status": journalist["Contact Status"] || "N/A",
-    "Key Credentials Summary": journalist["Key Credentials Summary"] || "N/A",
-    "Notable Previous Organizations": journalist["Notable Previous Organizations"] || "N/A",
-    Awards: journalist.Awards || "N/A",
+    "Secondary Beat": journalist["Secondary Beat"],
+    "Twitter Handle": journalist["Twitter Handle"],
+    "Follower Count": journalist["Follower Count"],
+    "Geographic Coverage": journalist["Geographic Coverage"],
+    "Contact Status": journalist["Contact Status"],
+    "Key Credentials Summary": journalist["Key Credentials Summary"],
+    "Notable Previous Organizations": journalist["Notable Previous Organizations"],
+    Awards: journalist.Awards,
   }));
-  console.log("Cards Data:", cards);
 
   const handleDownload = () => {
     const csv = unparse(journalistsData);
